@@ -1,0 +1,37 @@
+============================================================================================
+ADVERSARIAL FILE:
+  {"manifest":{"author":"has a \"content\": decoy"},"content":{"k":"a } brace in a string"}}
+  true content span: {"k":"a } brace in a string"}
+============================================================================================
+
+(2) BYTE-SPAN EXTRACTION from the combined file
+  naive  extractor -> '{"k":"a }'                                              WRONG
+  aware  extractor -> '{"k":"a } brace in a string"}'                          OK
+  => extraction is implementable, but only with a string-aware JSON scanner.
+     That scanner is a SECOND parsing spec to standardize (whitespace? key? value only?)
+     and a new cross-implementation divergence surface.
+
+(1) PARSE + RE-SERIALIZE (trying to reconstruct the bytes)
+  original bytes        1059255521dbd897  {"k":"a } brace in a string"}
+  py-naive-dumps        1059255521dbd897  {"k":"a } brace in a string"}  == original
+  py-sorted             1059255521dbd897  {"k":"a } brace in a string"}  == original
+  => once parsed, the original bytes are gone; re-serialization is a guess.
+
+(3) OPAQUE PAYLOAD (content stored as a base64 string)
+  content_b64 = eyJrIjoiYSB9IGJyYWNlIGluIGEgc3RyaW5nIn0=
+  python sha256(token) = 10aa2f0971525e73
+  node   sha256(token) = 10aa2f0971525e73
+  => CONVERGE (extraction of a plain string token is unambiguous)
+
+============================================================================================
+VERDICT
+--------------------------------------------------------------------------------------------
+Pure byte-preservation in a single readable {manifest, content} JSON file is NOT free:
+  - You cannot recover content's bytes by parsing + re-serializing (impl-divergent).
+  - A byte-span extractor works, but is a second parsing spec + a new divergence surface.
+  - The clean, portable way is to store content as an OPAQUE encoded payload (base64/string),
+    which trades away inline human-readability of content.
+So the real fork is:
+  (A) readable inline content  -> you need a canonicalization (JCS / dag-cbor + rules)
+  (B) dead-simple byte hashing -> store content as an opaque payload (lose inline readability)
+There is no "readable inline AND byte-hashable with stock parsers" option.

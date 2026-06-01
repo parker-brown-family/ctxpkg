@@ -1,0 +1,29 @@
+Building Rust reference (real serde_json::to_string)...
+
+== Fixture A: synthetic (sorted-key, integer-float, and non-ASCII axes) ==
+  python-naive      a792589eb1aee5a5   92 bytes
+  python-careful    09da01adb69d740e   80 bytes
+  rust serde_json   09da01adb69d740e   80 bytes
+  node JSON.stringify ece70e8cfb0bcdfe   76 bytes
+  => distinct hashes: 3 / 4
+
+== Fixture B: the spec's real example, content object ==
+  python-naive      7fbc53711d5bf083   2545 bytes
+  python-careful    8a7f5b8fe53b00c6   2545 bytes
+  rust serde_json   8a7f5b8fe53b00c6   2545 bytes
+  node JSON.stringify 7fbc53711d5bf083   2545 bytes
+  => distinct hashes: 2 / 4
+
+== Reverse-engineered de-facto canonical form (what serde_json::to_string emits) ==
+  sorted keys + ryu floats (1.0 stays 1.0) + raw UTF-8 + no whitespace
+  python-careful matches rust:  YES
+  node can match rust:          NO  (JSON.stringify collapses 1.0 -> 1, no opt-out)
+
+== Secondary: does the shipped example self-verify? ==
+  published content_hash: example-hash-not-for-production
+  published byte_size:    2048  (file is 4303 bytes on disk)
+
+================= PROPOSED FIX: JCS / RFC 8785 =================
+  syn: py=1d5dfd613693b5d5 node=1d5dfd613693b5d5 rust=1d5dfd613693b5d5  => ALL IDENTICAL (incl. Node)
+  ex: py=8a7f5b8fe53b00c6 node=8a7f5b8fe53b00c6 rust=8a7f5b8fe53b00c6  => ALL IDENTICAL (incl. Node)
+  canonical form: {"a_label":"café","b_ratio":1,"lock":"🔒","nested":{"m":1000000,"z":2.5}}

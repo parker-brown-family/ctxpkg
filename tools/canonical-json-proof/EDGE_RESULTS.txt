@@ -1,0 +1,175 @@
+========================================================================================================
+fixture            python                 node                   rust                   verdict
+--------------------------------------------------------------------------------------------------------
+float_one          6b86b273ff(1b)         6b86b273ff(1b)         6b86b273ff(1b)         converge
+int_one            6b86b273ff(1b)         6b86b273ff(1b)         6b86b273ff(1b)         converge
+zero               5feceb66ff(1b)         5feceb66ff(1b)         5feceb66ff(1b)         converge
+neg_zero_float     5feceb66ff(1b)         5feceb66ff(1b)         5feceb66ff(1b)         converge
+bigint_2pow53p1    a1c367c291(16b)        c681da39d7(16b)        a1c367c291(16b)        *** DIVERGE x2 ***
+bigint_in_obj      4ac8309cc7(22b)        66c87d9cb3(22b)        4ac8309cc7(22b)        *** DIVERGE x2 ***
+small_exp          e485fac257(5b)         5b33e02f2c(4b)         4035c4eedb(9b)         *** DIVERGE x3 ***
+small_exp_dec      e485fac257(5b)         5b33e02f2c(4b)         4035c4eedb(9b)         *** DIVERGE x3 ***
+large_exp          241c4643fa(5b)         241c4643fa(5b)         b3c4d9d40b(22b)        *** DIVERGE x2 ***
+large_exp_plain    b3c4d9d40b(22b)        241c4643fa(5b)         b3c4d9d40b(22b)        *** DIVERGE x2 ***
+frac_sum           06bad31060(19b)        06bad31060(19b)        06bad31060(19b)        converge
+num_100            ad57366865(3b)         ad57366865(3b)         ad57366865(3b)         converge
+num_1e2            ad57366865(3b)         ad57366865(3b)         ad57366865(3b)         converge
+num_100p0          ad57366865(3b)         ad57366865(3b)         ad57366865(3b)         converge
+controls           2e5a630b54(36b)        2e5a630b54(36b)        2e5a630b54(36b)        converge
+lone_surrogate     ERR: UnicodeEncodeError: 'utf-8' codec can't encode characte d06a70a1ca(14b)        ERR: note: run with `RUST_BACKTRACE=1` environment variable  CRASH: py,rust
+nfc_e_acute        298ebe9dfd(13b)        298ebe9dfd(13b)        298ebe9dfd(13b)        converge
+nfd_e_acute        01e83133e8(14b)        01e83133e8(14b)        01e83133e8(14b)        converge
+emoji              73a4794cd4(12b)        73a4794cd4(12b)        73a4794cd4(12b)        converge
+obj_null           46e0ff59f6(16b)        46e0ff59f6(16b)        46e0ff59f6(16b)        converge
+obj_absent         015abd7f5c(7b)         015abd7f5c(7b)         015abd7f5c(7b)         converge
+obj_empty_arr      f87e4099e9(14b)        f87e4099e9(14b)        f87e4099e9(14b)        converge
+obj_empty_obj      3aec7defb6(14b)        3aec7defb6(14b)        3aec7defb6(14b)        converge
+dup_keys           7e8059f495(7b)         7e8059f495(7b)         7e8059f495(7b)         converge
+key_digits         496dd83ebd(38b)        496dd83ebd(38b)        496dd83ebd(38b)        converge
+key_astral         4c4de50f29(18b)        4c4de50f29(18b)        4c4de50f29(18b)        converge
+
+========================================================================================================
+EXACT canonical output per impl (records)
+--------------------------------------------------------------------------------------------------------
+
+[float_one]  input=1.0
+   py      1
+   node    1
+   rust    1
+
+[int_one]  input=1
+   py      1
+   node    1
+   rust    1
+
+[zero]  input=0
+   py      0
+   node    0
+   rust    0
+
+[neg_zero_float]  input=-0.0
+   py      0
+   node    0
+   rust    0
+
+[bigint_2pow53p1]  input=9007199254740993
+   py      9007199254740993
+   node    9007199254740992
+   rust    9007199254740993
+
+[bigint_in_obj]  input={"n":9007199254740993}
+   py      {"n":9007199254740993}
+   node    {"n":9007199254740992}
+   rust    {"n":9007199254740993}
+
+[small_exp]  input=1e-7
+   py      1e-07
+   node    1e-7
+   rust    0.0000001
+
+[small_exp_dec]  input=0.0000001
+   py      1e-07
+   node    1e-7
+   rust    0.0000001
+
+[large_exp]  input=1e21
+   py      1e+21
+   node    1e+21
+   rust    1000000000000000000000
+
+[large_exp_plain]  input=1000000000000000000000
+   py      1000000000000000000000
+   node    1e+21
+   rust    1000000000000000000000
+
+[frac_sum]  input=0.30000000000000004
+   py      0.30000000000000004
+   node    0.30000000000000004
+   rust    0.30000000000000004
+
+[num_100]  input=100
+   py      100
+   node    100
+   rust    100
+
+[num_1e2]  input=1e2
+   py      100
+   node    100
+   rust    100
+
+[num_100p0]  input=100.0
+   py      100
+   node    100
+   rust    100
+
+[controls]  input={"s":"\u0000\u0001\b\t\n\f\r\u001f"}
+   py      {"s":"\u0000\u0001\b\t\n\f\r\u001f"}
+   node    {"s":"\u0000\u0001\b\t\n\f\r\u001f"}
+   rust    {"s":"\u0000\u0001\b\t\n\f\r\u001f"}
+
+[lone_surrogate]  input={"s":"\ud800"}
+   py    ERR: UnicodeEncodeError: 'utf-8' codec can't encode characte
+   node    {"s":"\ud800"}
+   rust  ERR: note: run with `RUST_BACKTRACE=1` environment variable 
+
+[nfc_e_acute]  input={"s":"café"}
+   py      {"s":"café"}
+   node    {"s":"café"}
+   rust    {"s":"café"}
+
+[nfd_e_acute]  input={"s":"café"}
+   py      {"s":"café"}
+   node    {"s":"café"}
+   rust    {"s":"café"}
+
+[emoji]  input={"x":"🔒"}
+   py      {"x":"🔒"}
+   node    {"x":"🔒"}
+   rust    {"x":"🔒"}
+
+[obj_null]  input={"a":1,"b":null}
+   py      {"a":1,"b":null}
+   node    {"a":1,"b":null}
+   rust    {"a":1,"b":null}
+
+[obj_absent]  input={"a":1}
+   py      {"a":1}
+   node    {"a":1}
+   rust    {"a":1}
+
+[obj_empty_arr]  input={"a":1,"b":[]}
+   py      {"a":1,"b":[]}
+   node    {"a":1,"b":[]}
+   rust    {"a":1,"b":[]}
+
+[obj_empty_obj]  input={"a":1,"b":{}}
+   py      {"a":1,"b":{}}
+   node    {"a":1,"b":{}}
+   rust    {"a":1,"b":{}}
+
+[dup_keys]  input={"a":1,"a":2}
+   py      {"a":2}
+   node    {"a":2}
+   rust    {"a":2}
+
+[key_digits]  input={"10":0,"9":0,"2":0,"A":0,"a":0,"_":0}
+   py      {"10":0,"2":0,"9":0,"A":0,"_":0,"a":0}
+   node    {"10":0,"2":0,"9":0,"A":0,"_":0,"a":0}
+   rust    {"10":0,"2":0,"9":0,"A":0,"_":0,"a":0}
+
+[key_astral]  input={"￿":0,"😀":0}
+   py      {"😀":0,"￿":0}
+   node    {"😀":0,"￿":0}
+   rust    {"😀":0,"￿":0}
+
+========================================================================================================
+PAIR / GROUP comparisons (do these hash the SAME across the board?)
+--------------------------------------------------------------------------------------------------------
+float 1.0  vs  int 1 (type collision)        SAME       float_one=6b86b273ff  int_one=6b86b273ff
+-0.0  vs  0                                  SAME       neg_zero_float=5feceb66ff  zero=5feceb66ff
+1e-7  vs  0.0000001 (same value)             DIFFERENT  small_exp=split  small_exp_dec=split
+1e21  vs  1000...000 (same value)            DIFFERENT  large_exp=split  large_exp_plain=split
+100  vs  1e2  vs  100.0 (same value)         SAME       num_100=ad57366865  num_1e2=ad57366865  num_100p0=ad57366865
+NFC e-acute  vs  NFD e-acute                 DIFFERENT  nfc_e_acute=298ebe9dfd  nfd_e_acute=01e83133e8
+{a,b:null}  vs  {a} (absent)                 DIFFERENT  obj_null=46e0ff59f6  obj_absent=015abd7f5c
+{a,b:[]}  vs  {a} (absent)                   DIFFERENT  obj_empty_arr=f87e4099e9  obj_absent=015abd7f5c

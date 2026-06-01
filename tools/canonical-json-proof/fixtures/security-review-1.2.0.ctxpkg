@@ -1,0 +1,115 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "name": "security-review",
+    "version": "1.2.0",
+    "description": "OWASP-aligned security review context for code review agents",
+    "author": "security-team",
+    "created_at": "2026-05-20T10:00:00Z",
+    "layers": ["knowledge", "gotchas"],
+    "dependencies": [],
+    "tags": ["security", "owasp", "code-review", "vulnerability"],
+    "integrity": {
+      "sha256": "example-hash-not-for-production",
+      "content_hash": "example-hash-not-for-production",
+      "byte_size": 2048
+    },
+    "provenance": {
+      "tool": "manual",
+      "tool_version": "0.0.0"
+    },
+    "compatibility": {
+      "target_languages": ["javascript", "typescript", "python", "java", "go", "rust"],
+      "target_frameworks": []
+    },
+    "stats": {
+      "total_entries": 12,
+      "compression_ratio": 1.0
+    }
+  },
+  "content": {
+    "knowledge": {
+      "facts": [
+        {
+          "category": "security",
+          "key": "input-validation",
+          "value": "All user input must be validated and sanitized before use. Never trust client-side validation alone.",
+          "confidence": 0.95
+        },
+        {
+          "category": "security",
+          "key": "authentication",
+          "value": "Use bcrypt or argon2 for password hashing. Never store plaintext passwords. Enforce minimum password complexity.",
+          "confidence": 0.95
+        },
+        {
+          "category": "security",
+          "key": "authorization",
+          "value": "Check permissions on every request. Use role-based access control. Never rely on client-side authorization checks.",
+          "confidence": 0.95
+        },
+        {
+          "category": "security",
+          "key": "sql-injection-prevention",
+          "value": "Always use parameterized queries or prepared statements. Never concatenate user input into SQL strings.",
+          "confidence": 0.95
+        },
+        {
+          "category": "security",
+          "key": "xss-prevention",
+          "value": "Escape all output rendered in HTML. Use Content-Security-Policy headers. Prefer frameworks with automatic escaping.",
+          "confidence": 0.95
+        }
+      ],
+      "patterns": [
+        {
+          "name": "secure-api-endpoint",
+          "description": "Every API endpoint should: validate input, check authentication, check authorization, sanitize output, log access."
+        }
+      ],
+      "insights": [],
+      "exported_at": "2026-05-20T10:00:00Z"
+    },
+    "gotchas": {
+      "gotchas": [
+        {
+          "id": "sql-injection-string-concat",
+          "category": "security",
+          "severity": "critical",
+          "trigger": "String concatenation used to build SQL queries with user input",
+          "resolution": "Replace with parameterized queries. Use ORM query builders or prepared statements.",
+          "file_patterns": ["*.sql", "*.py", "*.js", "*.ts", "*.java"],
+          "confidence": 0.95
+        },
+        {
+          "id": "xss-unescaped-output",
+          "category": "security",
+          "severity": "high",
+          "trigger": "User input rendered in HTML without escaping (innerHTML, dangerouslySetInnerHTML, |safe filter)",
+          "resolution": "Use framework's built-in escaping. Sanitize with DOMPurify for rich text. Set CSP headers.",
+          "file_patterns": ["*.html", "*.jsx", "*.tsx", "*.vue", "*.svelte"],
+          "confidence": 0.9
+        },
+        {
+          "id": "hardcoded-secrets",
+          "category": "security",
+          "severity": "critical",
+          "trigger": "API keys, passwords, or tokens hardcoded in source code",
+          "resolution": "Move to environment variables or a secrets manager. Add patterns to .gitignore.",
+          "file_patterns": ["*"],
+          "confidence": 0.95
+        },
+        {
+          "id": "csrf-missing-token",
+          "category": "security",
+          "severity": "high",
+          "trigger": "State-changing endpoints (POST, PUT, DELETE) without CSRF token validation",
+          "resolution": "Add CSRF tokens to all forms. Validate tokens server-side. Use SameSite cookie attribute.",
+          "file_patterns": ["*.py", "*.js", "*.ts", "*.java", "*.go"],
+          "confidence": 0.85
+        }
+      ],
+      "exported_at": "2026-05-20T10:00:00Z"
+    }
+  }
+}
